@@ -1,6 +1,6 @@
 {% for comment in commentaries %}
     <div class="first_comment">
-        <span>{{ comment.user.username }}</span>
+        <span>{{ comment.user.username }}:</span>
         <span>{{ comment.message }}</span>
         <div class="post_action">
             <button class="btn btn-link text-danger like-comment-btn"
@@ -37,7 +37,7 @@
     </div>
     {% for comment_son in comment.comments.all %}
         <div class="second_comment">
-            <span>{{ comment_son.user.username }}</span>
+            <span>{{ comment_son.user.username }}:</span>
             <span>{{ comment_son.message }}</span>
             <div class="post_action">
                 <button class="btn btn-link text-danger like-comment-btn"
