@@ -7,7 +7,7 @@
   src: url("./IstokWeb-Regular.ttf") format('truetype');
 }
 
-span {
+span, a {
   font-family: 'Istok';
   font-style: normal;
   font-weight: normal;

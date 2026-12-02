@@ -14,3 +14,7 @@ main {
 .header_user_avatar {
   max-width: 200px;
 }
+
+.posts_container {
+  justify-content: flex-start;
+}
