@@ -15,7 +15,9 @@ class PostsSortService(Service):
     def _sort(self, posts):
         sort = self.cleaned_data["sort"]
         if sort == "like":
-            posts = posts.annotate(likes_count = Count('like')).order_by("like")
+            posts = posts.annotate(likes_count = Count('like')).order_by("-likes_count")
+        elif sort == "comment":
+            posts = posts.annotate(comments_count=Count('comment')).order_by("-comments_count")
         else:
             posts = posts.order_by("-created_at")
         return {"posts": posts}

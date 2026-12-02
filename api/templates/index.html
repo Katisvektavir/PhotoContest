@@ -25,11 +25,12 @@
     <div class="user_box">
         {% include "user_label.html" %}
     </div>
+    <input type="text" id="search_input" class="my-3 mx-1 form-control" placeholder="Поиск по постам...">
     <div class="sort_box">
         <span>Сортировать посты </span>
         <button class="sort-btn btn btn-primary" data-sort="date">По дате</button>
         <button class="sort-btn btn btn-primary" data-sort="like">По лайкам</button>
-        <input type="text" id="search_input" class="form-control" placeholder="Поиск по постам...">
+        <button class="sort-btn btn btn-primary" data-sort="comment">По комментариям</button>
     </div>
 </header>
 <main>
