@@ -113,6 +113,21 @@ django = ">=2.2,<5.0"
 docs = ["m2r2 (>=0.2.5,<0.3.0)", "sphinx (>=4.4,<5.0)", "sphinx_rtd_theme (>=1.0,<2.0)"]
 
 [[package]]
+name = "django-filter"
+version = "25.1"
+description = "Django-filter is a reusable Django application for allowing users to filter querysets dynamically."
+optional = false
+python-versions = ">=3.9"
+groups = ["main"]
+files = [
+    {file = "django_filter-25.1-py3-none-any.whl", hash = "sha256:4fa48677cf5857b9b1347fed23e355ea792464e0fe07244d1fdfb8a806215b80"},
+    {file = "django_filter-25.1.tar.gz", hash = "sha256:1ec9eef48fa8da1c0ac9b411744b16c3f4c31176c867886e4c48da369c407153"},
+]
+
+[package.dependencies]
+Django = ">=4.2"
+
+[[package]]
 name = "django-imagekit"
 version = "6.1.1"
 description = "Automated image processing for Django models."
@@ -164,6 +179,22 @@ files = [
     {file = "django_split_settings-1.3.2-py3-none-any.whl", hash = "sha256:72bd7dd9f12602585681074d1f859643fb4f6b196b584688fab86bdd73a57dff"},
     {file = "django_split_settings-1.3.2.tar.gz", hash = "sha256:d3975aa3601e37f65c59b9977b6bcb1de8bc27496930054078589c7d56998a9d"},
 ]
+
+[[package]]
+name = "django-viewflow"
+version = "2.4.0"
+description = "Reusable library to build business applications fast"
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+files = [
+    {file = "django_viewflow-2.4.0-py3-none-any.whl", hash = "sha256:f3d2b5b2ca46b4e54f2162b9faaadc01cb47629f87e5c6b03f93ade4af4f27bb"},
+    {file = "django_viewflow-2.4.0.tar.gz", hash = "sha256:dbce804262f2d5d41d87383042670d1adf003d3952823742a2e35cfff7212768"},
+]
+
+[package.dependencies]
+Django = ">=4.2"
+django-filter = ">=2.3.0"
 
 [[package]]
 name = "gunicorn"
@@ -424,4 +455,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10, <4.0"
-content-hash = "dfbbda71a7558969df611e51792e3699e751fac66932314b229c0c031bfe32a3"
+content-hash = "ba66847dd8718af98c6a14f1341077897be71761c944faa91e329b8c8699124e"

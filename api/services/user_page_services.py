@@ -3,7 +3,7 @@ from service_objects.fields import ModelField
 from api.forms.post_form.forms import PostForm
 from api.forms.photo_form.forms import PhotoForm
 from models_app.models.user.models import CustomUser
-from models_app.models.post.models import Post
+from models_app.models.post.models import Post, PostModerationState
 from models_app.models.photo.models import Photo
 from django.db import transaction, models
 from django import forms
@@ -15,14 +15,34 @@ class CabinetDataService(Service):
 
     def process(self):
         user = self.cleaned_data['user']
-        posts = Post.objects.filter(user=user).order_by('-created_at')
-        user_photos = Photo.objects.filter(user=user, is_avatar=False).order_by('-created_at')
+        base = Post.objects.filter(user=user).order_by('-created_at')
+        is_moderator = user.is_staff
+
+        if is_moderator:
+            moderation_posts = (
+                Post.objects
+                .filter(moderation_state=PostModerationState.PENDING)
+                .exclude(user=user)
+                .select_related("user")
+                .prefetch_related("photos")
+                .order_by("created_at")
+            )
+        else:
+            moderation_posts = base.filter(
+                moderation_state__in=[
+                    PostModerationState.PENDING,
+                    PostModerationState.REJECTED,
+                ]
+            )
 
         return {
-            'posts': posts,
-            'user_photos': user_photos,
+            'posts': base.filter(moderation_state=PostModerationState.APPROVED),
+            'moderation_posts': moderation_posts,
+            'deleted_posts': base.filter(moderation_state=PostModerationState.DELETED),
+            'user_photos': Photo.objects.filter(user=user, is_avatar=False).order_by('-created_at'),
             'post_form': PostForm(),
             'photo_form': PhotoForm(),
+            'is_moderator': user.is_staff,
         }
 
 
@@ -44,9 +64,11 @@ class CreatePostService(Service):
 
     @transaction.atomic
     def process(self):
+        is_moderator = self.cleaned_data['user'].is_staff
         post = Post.objects.create(
             user=self.cleaned_data['user'],
-            message=self.cleaned_data['message']
+            message=self.cleaned_data['message'],
+            moderation_state=PostModerationState.APPROVED if is_moderator else PostModerationState.PENDING
         )
         for image in self._images:
             Photo.objects.create(
@@ -75,6 +97,6 @@ class UploadPhotoService(Service):
         photo = Photo.objects.create(
             user=self.cleaned_data['user'],
             image=self.cleaned_data['image'],
-            is_avatar=self.cleaned_data['is_avatar']
+            is_avatar=self.cleaned_data['is_avatar'],
         )
         return photo

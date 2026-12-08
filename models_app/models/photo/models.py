@@ -6,7 +6,6 @@ from imagekit.processors import ResizeToFill
 from django.db import models
 
 
-
 def photo_directory_path(instance, filename):
     if instance.is_avatar:
         return f"user_{instance.user_id}/avatars/{filename}"
@@ -48,6 +47,7 @@ class Photo(TimeStampedMixin):
     )
 
     is_avatar = models.BooleanField()
+
     def __str__(self):
         return str(self.name)
 
