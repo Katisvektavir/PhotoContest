@@ -19,6 +19,7 @@ from django.urls import path, include
 from api.views.main_views import MainViews
 from api.views.post_sort_view import PostsSortView
 from api.views.comment_list_view import CommentListView
+from api.views.post_moderation_view import PostModerationActionView
 from api.views.like_toggle_view import PostLikeView, CommentLikeView
 from api.views.comment_create_view import CommentCreateView
 from api.views.user_page_view import UserPageView
@@ -35,5 +36,8 @@ urlpatterns = [
     path('posts/<int:post_id>/like/', PostLikeView.as_view(), name='post_like'),
     path('comments/<int:comment_id>/like/', CommentLikeView.as_view(), name='comment_like'),
     path('admin/', admin.site.urls),
+    path("post/<int:pk>/<str:action>/", PostModerationActionView.as_view(), name="post_moderation_action"),
+
     path('', include('authentification.urls')),
+
 ]

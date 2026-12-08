@@ -12,6 +12,18 @@
             <span class="post_text bg-light rounded-2 border">{{ post.message }}</span>
         {% endif %}
     </div>
+
+    {% if is_moderator and post.moderation_state == "PENDING" %}
+    <form method="post" action="{% url 'post_moderation_action' post.pk 'approve' %}" class="d-inline">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-success">Одобрить</button>
+    </form>
+    <form method="post" action="{% url 'post_moderation_action' post.pk 'reject' %}" class="d-inline">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-danger">Отклонить</button>
+    </form>
+    {% endif %}
+
     <div class="post_footer">
         <div class="post_action">
             <button class="btn btn-link text-danger like-post-btn" data-post-id="{{ post.id }}" aria-label="Нравится" aria-pressed="false">
