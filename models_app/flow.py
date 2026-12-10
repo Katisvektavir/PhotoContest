@@ -39,14 +39,6 @@ class PostModerationFlow:
 
     @state.transition(
         source=PostModerationState.APPROVED,
-        target=PostModerationState.PENDING,
-    )
-    def submit_edit(self, by_user):
-        if not by_user or by_user != self.post.user:
-            raise PermissionDenied("Редактировать пост может только его владелец.")
-
-    @state.transition(
-        source=PostModerationState.APPROVED,
         target=PostModerationState.DELETED,
     )
     def delete_by_user(self, by_user):

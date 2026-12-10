@@ -5,12 +5,25 @@
   justify-content: center;
 }
 
+
 .post_box {
   display: flex;
   width: 30%;
   flex-direction: column;
   gap: 4px;
   justify-content: space-between;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.post_box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(13, 110, 253, 0.15);   /* синяя тень */
+    border-color: rgba(13, 110, 253, 0.4) !important;   /* синий бордер, перебивает .border */
+}
+
+.post_header {
+    display: flex;
+    width: fit-content;
 }
 
 .post_content {
@@ -41,6 +54,10 @@
   flex: 1;
   height: fit-content;
   display: flex;
+}
+
+.post_footer {
+    width: fit-content;
 }
 
 .post_action {
