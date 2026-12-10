@@ -32,7 +32,6 @@ class Post(TimeStampedMixin):
         default=PostModerationState.PENDING,
     )
     deleted_at = models.DateTimeField(null=True, blank=True)
-    previous_state = models.CharField(max_length=20, blank=True)
     rejected_at = models.DateTimeField(null=True, blank=True)
 
     @property
