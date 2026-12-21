@@ -21,12 +21,15 @@ services:
   nginx:
     build: ./docker/nginx
     ports:
-      - "2004:80"
+      - "80:80"
+      - "443:443"
     restart: always
     volumes:
       - static_volume:/var/www/html/static:ro
       - media_volume:/var/www/html/media:ro
-      
+      - ./certbot/www:/var/www/certbot
+      - ./certbot/conf:/etc/letsencrypt:ro
+
   django-site:
     build:
       context: .
@@ -44,6 +47,13 @@ services:
       - static_volume:/app/staticfiles
       - media_volume:/app/media 
 
+  certbot:
+    image: certbot/certbot:latest
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    entrypoint: /bin/sh
+    command: -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'
 
 volumes:
     static_volume:

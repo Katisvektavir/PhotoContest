@@ -7,3 +7,4 @@ staticfiles/
 static/admin/*
 static/*
 !static/default_avatar.png
+certbot/
